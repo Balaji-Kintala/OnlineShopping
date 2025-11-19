@@ -1,0 +1,90 @@
+Database 
+
+    SQL 
+    SQL server 
+    Mongodb 
+    Oracle,
+    etc.
+
+        Mongodb 
+            NO SQL DB - not going write any queries to interact with db, instead we give commands
+
+            data will be stored in BSON (Binary format of JSON)
+
+-----------------------------------------------------
+
+create table studentdetails (sno numeric, sname vachar(10), ... );
+
+Store student dteails in a table - RDBMS
+
+sno     sname      sage      PAN     spassport
+1        Raj        20     AVu124     2345678A
+2       Teena       22     B12HGAC    1255ABC
+3.       Krish      11       null      null 
+4.       Suresh     11      null      null
+
+
+100
+
+select sname, sage from studetndetails where (age > 20);
+------------------------------------------
+
+
+var studentdetails = [
+    {sno: 1, name: 'Raj', age: 20, pan: '234234A', passportno: 2342342}
+    {sno: 2, name: 'Krish', age: 22, pan: '2234234', passportno: 252 cc34}
+    {sno: 2, name: 'Krish', age: 22}
+    {sno: 2, name: 'Krish', age: 22}
+    {sno: 2, name: 'Krish', age: 22}
+];
+studentdetails[]1.name
+
+Mongodb is going to store data not in form of table, but as a json objects under collection
+
+-------------------------------------
+
+    RDBMS              MONGO
+
+    Database           Database
+    Table              Collection 
+    Row                Document - json 
+    colms               fields
+
+    -----------------------------------------------
+
+    How to add images to db -> 
+        None of database is capable of storing files 
+        Collection - userdetails
+            {name: 'raj', age: 20, gender: 'male', profilepic: 'http:.//sabc.com/pic/userid=123'}
+
+        -------------------------
+
+RDBMS 
+
+    Employeedetails:
+        empname    Depid    empid    gender   salary 
+
+        Raj          d_1     1234    Male     1200000
+        Teena        a_3     3456    Feamle   10000000
+
+
+    Departmentdetails
+        depid   depname  depcategory           loc 
+        d_1     Hr         Peoplemanagement   Floor_1
+        d_2     Top Management adfasd         Flolor _12
+
+
+select * from employeedetails, Departmentdetails
+----------------------------------------------------------------------------------------
+
+    employeedetails:
+
+        {name: "raj', gender: 'Male', name: 'TEEna', depid: 'd_01', salaray: 1000}
+        {name: "raj', gender: 'Male', depDetails: {id: 'd_3', depname: 'Managemenrt', depfloor: 'Floor_1}, salaray: 1000}
+
+
+var obj1 = db.employeedetails.find({id: 'e_01'});
+
+var obj2 = db.depdetails.find({depid: 'd_01'})
+-------------
+

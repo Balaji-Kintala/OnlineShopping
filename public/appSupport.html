@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.8.1/socket.io.js" ></script>
+        <link rel="stylesheet" href="stylesheets/supportApp.css">
+        <script src="javascripts/supportApp.js"></script>
+        <link rel="stylesheet" href="lib/bootstrap/css/bootstrap.min.css">
+        <script src="lib/jquery.js"></script>
+    </head>
+    <body>
+        <div class="container">
+            <div class="chatBox">
+                <div class="msgContainer"></div>
+                <div class="contrlsContaine">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <input type="text" placeholder="Messag" class="form-control" id="chatInputBox">
+                        </div>
+                        <div class="col-md-3">
+                            <button class="btn btn-primary btn-xl form-control" onclick="sendMsg()">Send</button>
+                        </div>
+                        <!-- <div class="col-md-1"></div> -->
+                    </div>
+                    
+                    
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

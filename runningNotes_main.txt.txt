@@ -1,0 +1,90 @@
+Socket communication:
+
+    1. put req, get data, connection is closed - Webservices - Send and Receive mechanism
+    2. Continues streaming of data. - pub and sub
+        A. CRICINFO 
+
+
+socket.io
+    socket io in client 
+
+    socket io in server 
+
+----------------------------------
+
+Nov 06 - 2025
+
+---------------
+
+Nov - 08 - 2025
+
+limitaion of AJAX 
+
+    Communication can happen only between the same domains
+
+        possible ways 
+            still we can make a Communication to happen btwn two corss dmomains
+
+            Set the configuation of server to serve even the corss domain req also 
+
+        Source - file:///C:/UI_FullStack/UIClasses/Shopping_One_Store/public/corsTesting.html   -> http://abc.com
+        Destination - http://localhost:8081/users  localhost:8081
+
+
+        Souce - http://localhost:8081/corsTesting.html -> localhost:8081
+        destinaion - http://localhost:8081/users   -> localhost:8081
+
+
+        Source - http://localhost:8081/corsTesting.html   -> localhost:8081
+
+        https://fakestoreapi.com/products  -> fakestoreapi.com 
+
+        ===============================
+
+Nov 11 - 2025
+
+Symbol Datatype 
+CSS units 
+
+    Symbol allways cretes a unique and immuntable identifier 
+    Primitive Datatype 
+
+    var s1 = Symbol('id');
+    var s2 = Symbol('id');
+
+    s1 == s2 => false 
+
+
+    Number, string, boolean, Symbol
+
+
+    var s1 = Symbol("optional description ");
+    
+
+    var studentid = Symbol('student_id')
+
+    var studentDetails = {
+        [studentid]: 123
+    }
+
+    var details = {
+        [Symbol('id')]: 123
+    }
+
+
+CSS Units 
+    px 
+    % 
+
+    div - width: 4em 
+          font-size: 20px 
+
+    function addValues(a, b);
+
+    addvalues(a)(b);
+
+    var addValues = (a) => {
+        return (b) => {
+
+        }
+    }

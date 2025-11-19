@@ -1,0 +1,16 @@
+.rating_container {
+    height: 23px;
+    div {
+        background-image: url(images/ratingStars.PNG);
+        width: 24px;
+        height: 22px;
+        background-size: 80px;
+        float: left;
+    }
+    .halfStar {
+        background-position: -29px 22px;
+    }
+    .emptyStar {
+        background-position: -57px 22px;
+    }
+}

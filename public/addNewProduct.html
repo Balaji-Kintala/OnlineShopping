@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="/lib/bootstrap-icons/font/bootstrap-icons.css">
+        <script src="lib/axios.js"></script>
+        <link rel="stylesheet" href="lib/bootstrap/css/bootstrap.min.css">
+        <script src="lib/bootstrap/js/bootstrap.min.js"></script>
+        <link rel="stylesheet" href="lib/bootstrap/">
+        <script src="lib/jquery.js"></script>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+        <script src="javascripts/addNewProduct.js"></script>
+        <link rel="stylesheet" href="stylesheets/addNewProduct.css">
+        
+        
+    </head>
+    <body>
+        <h3>
+            Add new product
+        </h3>
+        <ul>
+            <li class="title">
+                Fill Product details
+            </li>
+            <li>
+                <input placeholder="Product Name" type="text" class="form-control" id="title">
+            </li>
+            <li>
+                <input placeholder="Product Price" type="number" class="form-control" id="price">
+            </li>
+            <li>
+                <textarea placeholder="Add product Description" class="form-control" id="description" maxlength="200"></textarea>
+            </li>
+            <li>
+                <select name="" id="category" class="form-control">
+                    <option value="" selected>Select Category</option>
+                    <option value="men's clothing">Men's clothing</option>
+                    <option value="women's clothing">Women's clothing</option>
+                    <option value="electronics">Electronics</option>
+                    <option value="jewelery">Jewelery</option>
+                </select>
+            </li>
+            <li>
+                <form >
+                    <input type="file" name="prodImage"> 
+                    <button type="button" class="btn btn-primary" onclick="uploadProductImage()">Upload Image</button>
+                    <br>
+                    <div id="imgstatus"></div>
+                </form>
+            </li>
+            <li>
+                <input class="form-control" type="number" placeholder="Rating" id="rating" min="1" max="5">
+            </li>
+            <li>
+                <button onclick="getNewProductData()" class="btn btn-default btn-primary">Add Product</button>
+            </li>
+            <li id="successBlock" style="display: none;"> 
+                Details added Successfly
+            </li>
+        </ul>
+    </body>
+</html>

@@ -1,0 +1,33 @@
+#result
+{
+    font-size: 18px;
+      padding-left: 7px;
+   
+}
+.captchaFlex
+{
+    
+    display: flex;
+    padding-left: 5px;
+   
+    
+}
+#generatedCaptcha
+{
+    width: 75px;
+    height: 30px;
+    border: 1px solid black;
+    margin-left: 8px;
+
+
+}
+#refreshIcon
+{
+    width: 20px;
+    height: 19px;
+    padding: 0;
+    margin-left: 5px;
+     font-size: 16px;
+     border-style: none;
+  
+}

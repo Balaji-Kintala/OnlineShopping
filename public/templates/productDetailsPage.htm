@@ -1,0 +1,54 @@
+<div class="fluid-container">
+    <div class="row">
+        <div class="col-2 filters">
+            Select Category:
+            <ul class="category">
+                <li>
+                    <input type="checkbox" value="Men's clothing"> Mens Clothing
+                </li>
+                <li>
+                    <input type="checkbox" value="Women's clothing"> Women's Clothing
+                </li>
+                <li>
+                    <input type="checkbox" value="Electronics"> Electronics
+                </li>
+                <li>
+                    <input type="checkbox" value="Jewelery"> Jewelery
+                </li>
+            </ul>
+            <div>
+                Price Range: - <span id="priceRangeValue"></span>
+                <input type="range" class="form-control" min="500" max="100000" id="priceRange" value="5000" step="500" onchange="setPriceRange()">
+            </div>
+            <div>
+                <button class="btn btn-sm btn-primary" onclick="applyFilter()">Apply</button>
+            </div>
+        </div>
+        <div class="col-9" id="productDetailsContainer"></div>
+    </div>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    loadSelectedPage('header');
+    loadSelectedPage('footer');
+    loadSelectedPage('main');
+
+    axios.get('/get/sessionInfo').then((response) => {
+        if (response.data.session?.isUserLoggedIn) {                    
+            $("#logoutBtnContainer").show();
+            $("#loginBtnContainer").hide();
+            loadSelectedPage('productsPage');
+            showAccountIdInHeader(response.data.session.accountId);
+        }           
+    });
+
+    loginModal = new bootstrap.Modal(document.getElementById('loginModal'), {});
+
+    // 🔥 ADD THIS PART 👇
+    document.getElementById("cartIconBtn")?.addEventListener("click", function () {
+        window.location.href = "cart.html";
+    });
+
+    updateCartCount();
+});
+</script>

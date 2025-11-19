@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>One Stop Shopping For Customers</title>
+        <script src="lib/rating_lib/rating.js"></script>
+        <link rel="stylesheet" href="lib/rating_lib/rating.css">
+        <script src="lib/handlebars.js"></script>
+        <link rel="stylesheet" href="/lib/bootstrap-icons/font/bootstrap-icons.css">
+        <script src="lib/axios.js"></script>
+        <link rel="stylesheet" href="lib/bootstrap/css/bootstrap.min.css">
+        <script src="lib/bootstrap/js/bootstrap.min.js"></script>
+        <script src="lib/jquery.js"></script>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+        <link rel="stylesheet" href="lib/captcha/captcha.css">
+        <script src="lib/captcha/captcha.js"></script>
+        <link rel="stylesheet" href="stylesheets/main.css">
+        <script src="javascripts/main.js"> </script>
+        <script src="javascripts/login.js"></script>
+        <script src="javascripts/loadProducts.js"></script>
+        <script src="javascripts/newUserSignup.js"></script>
+        <script src="javascripts/common/utils.js"></script>
+        <base href="./images/">
+    </head>
+    <body>
+        <header></header>
+        <main></main>
+        <footer></footer>
+
+         <!-- Register new user popup -->
+        <!-- Modal -->
+        <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="registerModalLabel">Signup New User</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                   <ul>
+                        <li>
+                              <label for="accountId" class="form-label">AccountId</label><span class="mandateStarStyle">*</span>
+                            <input type="text" class="form-control" placeholder="Enter Account id" id="r_accountId">
+                        </li>
+                        <li>
+                             <label for="Password" class="form-label">Password</label><span class="mandateStarStyle">*</span>
+                            <input type="password" class="form-control" placeholder="Enter Account Password" id="r_password">
+                        </li>
+                        <li>
+                             <label for="confirmPassword" class="form-label">Confirm Password</label><span class="mandateStarStyle">*</span>
+                            <input type="password" class="form-control" placeholder="Reenter password" id="r_r_password">
+                            <span id="pwdError" class="errMsg"></span>
+                        </li>
+                        <li>
+                              <label for="inputEmail" class="form-label">Email address</label><span class="mandateStarStyle">*</span>
+                            <input type="text" class="form-control" placeholder="Mail id" id="r_mailId">
+                        </li>
+                       
+                   </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" onclick="registerNewUser()">Register User</button>
+                </div>
+                </div>
+            </div>
+        </div>
+   
+
+    <!-- Toast container -->
+    <div class="toast-container position-fixed top-50 start-50 translate-middle p-3" style="z-index: 1100;">
+        <div id="toastMsg" class="toast align-items-center text-white bg-danger border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+            <div class="toast-body" id="toastBody">
+                <!-- Message will go here -->
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+
+
+        <!-- Login Model content -->
+        
+        <div class="modal fade" id="loginModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="staticBackdropLabel">User Login</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="exampleInputEmail1" class="form-label">Login Id / Email address</label>
+                        <input type="email" class="form-control" id="userId" aria-describedby="emailHelp">
+                        <div id="emailHelp" class="form-text">We'll never share your email with anyone else.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="exampleInputPassword1" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="accountPassword" autocomplete="off">
+                         <span onclick="passwordDisplay()"> 
+                        <img src="locked.png" alt="show/hide" width="20" height="20" id="locked">
+                        <img src="opened.png" alt="show/hide" width="20" height="20" id="opened">
+                    </span>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="rememberCheck">
+                        <label class="form-check-label" for="exampleCheck1">Remember me</label>
+                    </div>
+                    <div  class="captchaFlex">  
+                        <div><input type="button" onclick="generate()" value="Captcha" id="click"></div>
+                        <div><button  id="refreshIcon" class="fa fa-refresh" onclick="generate()"></button></div>
+                        <div id="result"></div>
+                         <input type="text" id="generatedCaptcha" >
+                    </div>
+                   
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelBtn" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="loginBtn" onclick="readUserCredentials()">Login</button>
+                </div>
+                </div>
+                <div id="errBlock_login"></div>
+            </div>
+        </div>
+
+        <!-- Single Product Template -->
+        <div id="singleProductTmplt" style="display: none;">
+            <div class="card" style="width: 18rem;">
+                <div class="productImg">
+                    <img src="{{image}}" class="card-img-top" alt="...">
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title" style="height: 70px;">{{title}}</h5>
+                    <p>Price - {{price}}</p>
+                    <p class="card-text" style="height: 170px;">{{description}}</p>
+                    <div id="rating_c_{{index}}" style="margin: 5px 0;"></div>
+                    <button class="btn btn-primary" onclick="addToCart({{id}})">Add to cart</button>
+                    <a href="productDetails?id={{id}}" class="btn btn-primary">View more</a>
+                </div>
+            
+            </div>
+        </div>
+
+       
+    </body>
+</html>

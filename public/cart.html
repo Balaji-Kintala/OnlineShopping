@@ -1,0 +1,91 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Your Cart</title>
+  <link href="/lib/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <script src="/lib/axios.js"></script>
+  <script src="/lib/jquery.js"></script>
+</head>
+<body>
+  <!-- include your header via template or copy header code -->
+  <div class="container my-4">
+    <h3>Your Cart</h3>
+    <div id="cartContainer"></div>
+    <div class="mt-3">
+      <button id="checkoutBtn" class="btn btn-success">Checkout</button>
+    </div>
+  </div>
+
+  <script src="/javascripts/common/utils.js"></script> <!-- ensure utils defined -->
+  <script>
+    function renderCart() {
+      const cart = JSON.parse(localStorage.getItem('cart')||'[]');
+      if (!cart.length) {
+        $('#cartContainer').html('<p>Your cart is empty.</p>');
+        return;
+      }
+
+      let html = '<table class="table"><thead><th>Image</th><th>Title</th><th>Price</th><th>Qty</th><th>Subtotal</th><th></th></thead><tbody>';
+      cart.forEach((p, i) => {
+        const price = new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR'}).format(p.price);
+        const subtotal = new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR'}).format((p.qty||1)*p.price);
+        html += `<tr data-index="${i}">
+          <td style="width:80px"><img src="/images/${p.image}" style="width:60px"></td>
+          <td>${p.title}</td>
+          <td>${price}</td>
+          <td>
+            <input type="number" class="form-control qtyInput" value="${p.qty||1}" min="1" style="width:80px">
+          </td>
+          <td class="subtotal">${subtotal}</td>
+          <td><button class="btn btn-sm btn-danger removeBtn">Remove</button></td>
+        </tr>`;
+      });
+      html += '</tbody></table>';
+      $('#cartContainer').html(html);
+    }
+
+    // bind events
+    $(document).on('change', '.qtyInput', function() {
+      const tr = $(this).closest('tr');
+      const idx = parseInt(tr.attr('data-index'));
+      let qty = parseInt($(this).val());
+      if (isNaN(qty) || qty < 1) qty = 1;
+      const cart = JSON.parse(localStorage.getItem('cart')||'[]');
+      cart[idx].qty = qty;
+      localStorage.setItem('cart', JSON.stringify(cart));
+      renderCart();
+      updateCartCount();
+    });
+
+    $(document).on('click', '.removeBtn', function() {
+      const tr = $(this).closest('tr');
+      const idx = parseInt(tr.attr('data-index'));
+      let cart = JSON.parse(localStorage.getItem('cart')||'[]');
+      cart.splice(idx,1);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      renderCart();
+      updateCartCount();
+    });
+
+    $('#checkoutBtn').click(function(){
+      const cart = JSON.parse(localStorage.getItem('cart')||'[]');
+      if (!cart.length) { showToast('Cart is empty','error'); return; }
+      // if you have a backend checkout endpoint, POST here; for demo we just clear cart:
+      // axios.post('/checkout', {cart}, { headers: { Authorization: `Bearer ${sessionStorage.getItem('user_access_token')}` }})
+      //   .then(...)
+      // For now:
+      localStorage.removeItem('cart');
+      updateCartCount();
+      renderCart();
+      showToast('Checkout complete (demo)','success');
+    });
+
+    // init
+    $(document).ready(function(){
+      renderCart();
+      updateCartCount();
+    });
+  </script>
+</body>
+</html>
